@@ -1,0 +1,30 @@
+{
+  "request":"Hi! I run a small bakery in Pune. I need a modern website for it, ASAP. People should be able to order cakes online, and it should look simple and clean. I'll send the photos and the menu. My nephew will handle the domain. Budget is flexible. Let me know.",
+  "analysis":{
+    "projectType":"website",
+    "results":[
+      {"id":"deliverable","label":"What is being delivered","priority":"High","status":"Confirmed","detail":"A website","quote":"website","question":"What exactly are you expecting to be delivered?"},
+      {"id":"structure","label":"Pages, screens or sections","priority":"High","status":"Missing","detail":"Not mentioned in the request.","quote":"","question":"How many pages, screens or sections do you need? Please list them if possible."},
+      {"id":"features","label":"Features or functions","priority":"High","status":"Confirmed","detail":"Customers can order cakes online","quote":"order cakes online","question":"What should the deliverable let its users do? Which functions are essential?"},
+      {"id":"deadline","label":"Deadline (specific date)","priority":"High","status":"Unclear","detail":"No calendar date was given.","quote":"ASAP","reason":"ASAP is relative, not a specific date.","question":"What is the exact calendar date the work must be completed or launched by?"},
+      {"id":"done","label":"Definition of done","priority":"High","status":"Missing","detail":"No acceptance criteria were stated.","quote":"","question":"What specific outcomes or acceptance criteria will mean the work is complete?"},
+      {"id":"budget","label":"Budget","priority":"High","status":"Unclear","detail":"No numeric budget was given.","quote":"Budget is flexible","reason":"Flexible does not specify an amount or range.","question":"What budget or budget range should I plan around, and in which currency?"},
+      {"id":"responsibilities","label":"Content, assets and domain/access responsibility","priority":"Medium","status":"Confirmed","detail":"Client will send photos and menu; nephew handles the domain.","quote":"I'll send the photos and the menu. My nephew will handle the domain.","question":"Who will provide the content and assets, and who will arrange the domain, accounts and required access?"},
+      {"id":"design","label":"Design style or references","priority":"Medium","status":"Unclear","detail":"Style terms are subjective and no references are supplied.","quote":"modern","reason":"Modern is subjective; simple and clean are also subjective.","question":"What visual style do you want? Can you share examples or references?"},
+      {"id":"approval","label":"Who approves or makes decisions","priority":"Medium","status":"Missing","detail":"No final approver was identified.","quote":"","question":"Who is the final decision-maker, and who will approve the completed work?"},
+      {"id":"hosting","label":"Hosting and maintenance","priority":"Low","status":"Missing","detail":"Hosting and ongoing maintenance were not mentioned.","quote":"","question":"Who will arrange hosting, and is ongoing maintenance or support expected?"},
+      {"id":"revisions","label":"Revision rounds","priority":"Low","status":"Missing","detail":"No revision rounds were specified.","quote":"","question":"How many rounds of revisions are included?"}
+    ],
+    "quotesFound":6,"removed":0,"readiness":{"settled":3,"total":11,"percent":27},
+    "questions":[
+      {"id":"structure","priority":"High","question":"How many pages, screens or sections do you need? Please list them if possible."},
+      {"id":"deadline","priority":"High","question":"You mentioned “ASAP”. What is the exact calendar date the work must be completed or launched by?"},
+      {"id":"done","priority":"High","question":"What specific outcomes or acceptance criteria will mean the work is complete?"},
+      {"id":"budget","priority":"High","question":"You said “Budget is flexible”. What budget or budget range should I plan around, and in which currency?"},
+      {"id":"approval","priority":"Medium","question":"Who is the final decision-maker, and who will approve the completed work?"},
+      {"id":"design","priority":"Medium","question":"You mentioned “modern”. What visual style do you want? Can you share examples or references?"},
+      {"id":"hosting","priority":"Low","question":"Who will arrange hosting, and is ongoing maintenance or support expected?"},
+      {"id":"revisions","priority":"Low","question":"How many rounds of revisions are included?"}
+    ]
+  }
+}
