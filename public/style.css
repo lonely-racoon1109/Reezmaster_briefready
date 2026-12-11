@@ -381,12 +381,10 @@ textarea {
 
 .mark.confirmed {
     background: #d6eee0;
-    outline: 1px solid #a6d4b8;
 }
 
 .mark.unclear {
     background: #ffe7b0;
-    outline: 1px solid #edc977;
 }
 
 .mark.missing {

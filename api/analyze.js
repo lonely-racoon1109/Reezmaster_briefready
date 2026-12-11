@@ -1,18 +1,45 @@
 const { buildPrompt } = require('../lib/prompt');
-const { analyzeWithGemini } = require('../lib/llm');
+const { analyzeWithGroq } = require('../lib/llm');
 const { verifyAnalysis } = require('../lib/verify');
 const { buildBrief, buildQuestions } = require('../lib/brief');
-module.exports = async function handler(req,res) {
-  if (req.method!=='POST') return res.status(405).json({error:'Method not allowed.'});
-  const request=typeof req.body?.request==='string'?req.body.request.trim():'';
-  if (request.length<12) return res.status(400).json({error:'Paste a little more detail (at least 12 characters).'});
-  if (request.length>4000) return res.status(413).json({error:'Request is too long. Please keep it under 4,000 characters.'});
+const SAMPLES = require('../lib/samples');
+const { MIN_CHARS, MAX_CHARS } = require('../lib/config');
+
+const HTTP = { QUOTA: 429, NO_API_KEY: 503, TIMEOUT: 504 };
+const KNOWN = new Set(['QUOTA', 'NO_API_KEY', 'AUTH_ERROR', 'LLM_ERROR', 'INVALID_RESPONSE', 'INVALID_JSON', 'TIMEOUT']);
+
+module.exports = async function handler(req, res) {
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed.' });
+
+  const body = req.body && typeof req.body === 'object' ? req.body : {};
+  const id = typeof body.sample === 'string' && Object.hasOwn(SAMPLES, body.sample) ? body.sample : null;
+  const sample = id ? SAMPLES[id] : null;
+  const request = sample ? sample.request : typeof body.request === 'string' ? body.request.trim() : '';
+
+  if (!sample) {
+    if (request.length < MIN_CHARS) {
+      return res.status(400).json({ error: `Paste a little more detail (at least ${MIN_CHARS} characters).`, code: 'TOO_SHORT' });
+    }
+    if (request.length > MAX_CHARS) {
+      return res.status(413).json({ error: 'Request is too long. Please keep it under 4,000 characters.', code: 'TOO_LONG' });
+    }
+  }
+
   try {
-    const raw=await analyzeWithGemini(buildPrompt(request));
-    const analysis=verifyAnalysis(request,raw);
-    return res.status(200).json({...analysis,brief:buildBrief(analysis),questionsText:buildQuestions(analysis),source:'live'});
-  } catch(e) {
-    const status=e.status===429?429:(e.code==='NO_API_KEY'?503: e.status||502);
-    return res.status(status).json({error:e.message||'Analysis failed. Please retry.',code:e.code||'ANALYSIS_ERROR'});
+    const raw = sample ? sample.raw : await analyzeWithGroq(buildPrompt(request));
+    const analysis = verifyAnalysis(request, raw);
+    return res.status(200).json({
+      ...analysis,
+      request,
+      brief: buildBrief(analysis),
+      questionsText: buildQuestions(analysis),
+      source: sample ? 'sample' : 'live'
+    });
+  } catch (e) {
+    const code = KNOWN.has(e.code) ? e.code : 'ANALYSIS_ERROR';
+    return res.status(HTTP[code] || 502).json({
+      error: KNOWN.has(e.code) ? e.message : 'Analysis failed. Please retry.',
+      code
+    });
   }
 };
