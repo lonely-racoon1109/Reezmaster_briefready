@@ -1,101 +1,173 @@
 # BriefReady
 
-### Turning vague project requests into clear, evidence-backed project briefs.
+**Turn unstructured client requests into clear, evidence-backed project briefs.**
 
-BriefReady is a lightweight AI-assisted tool that helps freelancers and project teams understand what a client has actually requested before starting work.
+BriefReady is an AI-assisted requirements analysis tool for freelancers, developers and agencies. It converts informal client requests into a structured review, identifies missing or ambiguous requirements, and generates a project brief with prioritised clarification questions.
 
-A client request may describe an idea without clearly defining its scope, budget, deadline, features or expectations. BriefReady analyses the request, identifies the information that is explicit or uncertain, and highlights what still needs clarification.
+Its central principle is simple: **The AI proposes. Code verifies.**
 
-**Core principle: The LLM proposes; application code verifies.**
+## Problem
 
-Rather than treating AI-generated output as fact, BriefReady checks extracted quotations against the original request and applies additional validation before presenting the results.
+Client requests often contain vague expectations, incomplete details and conflicting instructions. A request such as "build a modern website quickly" may sound clear at first, but leaves important decisions unresolved.
 
----
+When developers fill these gaps with assumptions, misunderstandings can lead to scope creep, rework and disagreements about what was actually agreed.
 
-## The problem
+BriefReady addresses this problem by distinguishing between what the client explicitly stated, what needs clarification, and what was never mentioned.
 
-Vague project requirements create avoidable misunderstandings.
+## Workflow
 
-Important details can be overlooked:
-- What exactly needs to be delivered?
-- Which pages, screens or features are expected?
-- What is the client's budget?
-- Is the deadline a specific date?
-- Who provides the required content and assets?
-- What does successful completion actually mean?
+![alt text](image.png)
 
-When these details remain unresolved, freelancers risk inaccurate estimates, scope creep and disagreements with clients.
+**Analysis pipeline**
 
-## The solution
+1. The user submits a project description.
+2. The backend validates the input and sends it to the configured AI model.
+3. The model proposes requirements, classifications and supporting quotations.
+4. The verifier checks quotations against the original request, applies deterministic rules and rejects unsupported findings.
+5. The application organises findings into decision categories and calculates completeness.
+6. The frontend displays the review, generated brief and clarification questions.
 
-BriefReady turns one pasted project request into three useful outputs:
+The language model does not independently decide what becomes a confirmed fact. The verification layer controls the final classification.
 
-1. **A structured review** — separates information into Confirmed, Unclear and Missing.
-2. **An editable project brief** — organises established information and identifies details that still need confirmation.
-3. **Prioritised clarifying questions** — helps users ask the client the most important questions before work begins.
+## Features
 
-Every extracted statement is linked to its original quotation whenever supporting text exists.
+- **Natural-language input:** Analyse informal project descriptions without filling out a lengthy form.
+- **13 decision categories:** Deliverables, pages, features, devices, deadlines, definition of done, budget, assets, domain and access, design, approval, hosting and revisions.
+- **Three main finding statuses:** Confirmed, Unclear and Missing, with Not applicable used for irrelevant categories.
+- **Evidence verification:** Checks whether supporting quotations exist in the original request.
+- **Ambiguity and conflict detection:** Handles vague wording, tentative requirements, conflicting dates, budgets, responsibilities and stakeholder preferences.
+- **Bidirectional highlighting:** Selecting a review finding highlights its source text; selecting highlighted text identifies the corresponding finding.
+- **Structured brief generation:** Separates confirmed information from items that still need confirmation.
+- **Prioritised questions:** Organises clarification questions by High, Medium and Low priority.
+- **Readiness meter:** Shows how many applicable decisions are fully settled.
+- **Export:** Copy results or download the brief as Markdown.
+- **Demo mode:** Pre-computed examples work without making an AI provider request.
 
-## Key features
+## Tech Stack
 
-- **Evidence-backed extraction:** Displays exact quotations from the original request.
-- **Three classification statuses:** Confirmed, Unclear and Missing.
-- **Two-way highlighting:** Selecting a review item highlights its supporting phrase in the original text, and selecting a highlighted phrase selects its corresponding result.
-- **Eleven project decisions:** Checks the essential information needed to understand a project, including budget.
-- **Readiness indicator:** Shows how many applicable decisions have been settled.
-- **Editable outputs:** Allows users to modify the generated brief and questions.
-- **Prioritised questions:** Groups unresolved questions by importance.
-- **Markdown export:** Supports copying and downloading project information.
-- **Demo mode:** Includes pre-computed sample results that work without an API key.
+| Layer | Technology |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Node.js |
+| API architecture | Serverless functions |
+| AI provider | Groq |
+| AI model | `openai/gpt-oss-20b` |
+| Verification | JavaScript rule-based checks |
+| Testing | Node.js built-in test runner |
+| Deployment | Vercel |
+| Version control | Git and GitHub |
 
-## The 11 decisions BriefReady checks
+## Installation
 
-| # | Decision | Priority |
-|---|---|---|
-| 1 | What is being delivered? | High |
-| 2 | Pages, screens or sections | High |
-| 3 | Features and functions | High |
-| 4 | Deadline as a specific date | High |
-| 5 | Definition of done | High |
-| 6 | Budget | High |
-| 7 | Domain, access, content and asset responsibilities | Medium |
-| 8 | Design style and references | Medium |
-| 9 | Approval and decision-maker | Medium |
-| 10 | Hosting and maintenance | Low |
-| 11 | Revision rounds | Low |
+### Prerequisites
 
-Applicability is considered when calculating readiness. For example, pages and hosting may not apply to every project, while design references are relevant primarily to visual work.
+- Node.js and npm
+- Git
+- Groq API key for live analysis
 
-Not-applicable decisions are excluded from the readiness denominator.
+Clone the repository:
 
-## How it works
+```bash
+git clone https://github.com/YOUR_USERNAME/BriefReady.git
+cd BriefReady
+```
 
-BriefReady follows a verification-first pipeline:
+Install dependencies:
 
-1. The user pastes a project request.
-2. The backend sends the request to the configured Gemini model.
-3. The model returns structured JSON containing proposed extracted information and quotations.
-4. Application code checks whether each quotation exists in the original request.
-5. Additional checks identify vague wording and validate evidence for certain fields, such as dates, numeric budgets and numeric counts.
-6. Missing decisions are added by application code.
-7. The application calculates readiness and generates the brief and questions using templates.
+```bash
+npm install
+```
 
-The LLM does not write the final brief or independently determine which statements become confirmed facts.
+### Environment variables
 
-**Important limitation:** Finding a quotation in the original request proves that the text exists. It does not prove that the model interpreted the quotation correctly. Human review is still necessary.
+Create a `.env` file in the project root:
 
-## Technology
+```env
+GROQ_API_KEY=your_groq_api_key
+GROQ_MODEL=openai/gpt-oss-20b
+```
 
-- **Frontend:** HTML, CSS and vanilla JavaScript.
-- **Backend:** Node.js serverless function.
-- **AI provider:** Google Gemini Developer API.
-- **Default model:** Gemini 2.5 Flash.
-- **Testing:** Node.js built-in test runner with simulated LLM responses.
-- **Deployment target:** Vercel.
+`GROQ_MODEL` is optional if the application already defines a default.
 
-The provider integration is isolated in `lib/llm.js`, allowing another model provider to be substituted without redesigning the application.
+Keep API credentials on the server. Never commit `.env` or expose the API key in frontend code.
 
-The application makes one LLM request per live analysis. Quotation verification, vague-word checks, missing-decision detection, readiness calculation, brief generation and question generation are handled by JavaScript.
+### Run locally
 
-No database, authentication system or persistent request storage is required.
+Check the available scripts:
 
+```bash
+npm run
+```
+
+Run the development or start script defined in `package.json`.
+
+Run the automated test suite:
+
+```bash
+npm test
+```
+
+Demo mode does not require an API key. Live analysis requires a valid key and available provider quota.
+
+## Demo
+
+**Live application:** 
+
+**Video walkthrough:** 
+
+## Screenshots
+
+
+## Results
+
+The current automated test suite contains **55 test cases** covering the application's main functionality and failure scenarios.
+
+Coverage includes:
+
+- Evidence and quotation validation.
+- Missing and unsupported findings.
+- Vague, tentative and future-phase requirements.
+- Conflicting deadlines, budgets and stakeholder instructions.
+- Project-type applicability.
+- Brief and question generation.
+- Readiness calculations.
+- Prompt injection resistance.
+- API authentication, quota and provider failures.
+- Demo-mode behaviour and regression samples.
+
+The test suite is designed to check that unsupported information is not silently presented as confirmed.
+
+## Testing
+
+BriefReady uses Node.js's built-in test runner.
+
+Run all tests:
+
+```bash
+npm test
+```
+
+The tests use controlled model responses and sample requests to evaluate the verification logic without depending on a live AI provider for every test.
+
+They cover quotation matching, duplicate handling, vague language, contradictions, classification rules, unsupported claims, output consistency and provider failure handling.
+
+## Future Work
+
+- **Stronger verifier:** Improve semantic classification, context awareness and contradiction detection.
+- **Client reply workflow:** Allow clients to answer outstanding clarification questions.
+- **Evidence-aware re-analysis:** Combine original requests and client replies while preserving their separate sources.
+- **Dynamic readiness:** Update completeness as new answers are verified.
+- **Improved brief generation:** Consolidate related findings into cleaner, client-ready documents.
+- **Expanded evaluation:** Build a larger manually labelled dataset and measure false-confirmed rates, classification accuracy and response time.
+
+## Limitations
+
+BriefReady is a requirements clarification tool, not a replacement for human review.
+
+A quotation check proves that words appear in the source text; it does not guarantee that their interpretation or classification is correct. Rule-based checks cannot identify every possible ambiguity, and AI extraction can still miss context or misclassify unusual wording.
+
+The current version analyses one request at a time and does not include accounts, persistent project storage, client replies or collaborative workflows. Live analysis also depends on the configured AI provider and its availability.
+
+Generated briefs are drafts for discussion, not contracts or proof of client approval.
+
+Submitted text is sent to the configured third-party AI provider for live analysis. Users should not submit passwords, sensitive personal information or confidential material they are not authorised to share. The application does not require a database or user accounts to perform an analysis.
