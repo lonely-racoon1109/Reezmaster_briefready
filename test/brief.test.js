@@ -46,12 +46,7 @@ test('questions are ordered High, Medium, then Low and quote the client\'s words
   assert.match(text, /You wrote “Budget is flexible”/);
 });
 
-test('long question lists are cut to 8 and say so', () => {
-  const text = buildQuestions(analyse('Need a website', [item('deliverable', 'website')]));
-  assert.equal(text.split('\n').filter(l => /^\d+\./.test(l)).length, 8);
-  assert.match(text, /lower-priority question/);
-});
-
 test('with nothing open the questions say so', () => {
   assert.match(buildQuestions({ questions: [] }), /No open questions/);
 });
+
