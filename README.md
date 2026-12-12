@@ -109,14 +109,9 @@ npm test
 
 Demo mode does not require an API key. Live analysis requires a valid key and available provider quota.
 
-## Demo
-
-**Live application:** 
-
-**Video walkthrough:** 
-
 ## Screenshots
 
+![demo](demo.png)
 
 ## Results
 
