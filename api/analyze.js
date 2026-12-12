@@ -21,7 +21,7 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ error: `Paste a little more detail (at least ${MIN_CHARS} characters).`, code: 'TOO_SHORT' });
     }
     if (request.length > MAX_CHARS) {
-      return res.status(413).json({ error: 'Request is too long. Please keep it under 4,000 characters.', code: 'TOO_LONG' });
+      return res.status(413).json({ error: 'Request is too long. Please keep it under 5,000 characters.', code: 'TOO_LONG' });
     }
   }
 
@@ -36,7 +36,14 @@ module.exports = async function handler(req, res) {
       source: sample ? 'sample' : 'live'
     });
   } catch (e) {
+    console.error('Analysis failed:', {
+      code: e.code,
+      name: e.name,
+      message: e.message
+    });
+
     const code = KNOWN.has(e.code) ? e.code : 'ANALYSIS_ERROR';
+
     return res.status(HTTP[code] || 502).json({
       error: KNOWN.has(e.code) ? e.message : 'Analysis failed. Please retry.',
       code

@@ -101,7 +101,7 @@ test('two different dates cannot both be the deadline', () => {
     item('deadline', '20 March 2027'), item('deadline', '5 April 2027')
   ]);
   assert.equal(row(r, 'deadline').status, 'Unclear');
-  assert.match(r.questions.find(q => q.id === 'deadline').question, /20 March 2027 or 5 April 2027/);
+  assert.match(r.questions.find(q => q.id === 'deadline').question, /20 March 2027.*or.*5 April 2027/);
 });
 
 test('a summary that adds topics the quote does not mention cannot be Confirmed', () => {

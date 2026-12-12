@@ -1,6 +1,6 @@
 (() => {
   const $ = s => document.querySelector(s);
-  const MIN = 12, MAX = 4000;
+  const MIN = 12, MAX = 5000;
   const ICON = { Confirmed: '✓', Unclear: '!', Missing: '○' };
   const request = $('#request'), analyzeBtn = $('#analyzeBtn'), notice = $('#notice'), resultsArea = $('#resultsArea');
   const state = { data: null, tab: 'review', filter: 'All', selected: null, briefEdited: false, questionsEdited: false };
@@ -23,7 +23,7 @@
   // ---------- input ----------
   function updateInput() {
     const n = request.value.length;
-    $('#charCount').textContent = n > MAX ? `${n.toLocaleString()} / 4,000 · too long, please shorten` : `${n.toLocaleString()} / 4,000`;
+    $('#charCount').textContent = n > MAX ? `${n.toLocaleString()} / 5,000 · too long, please shorten` : `${n.toLocaleString()} / 5,000`;
     $('#charCount').classList.toggle('over', n > MAX);
     analyzeBtn.disabled = request.value.trim().length < MIN || n > MAX;
   }
@@ -175,8 +175,22 @@
     $('#questionsEdited').hidden = false;
   });
 
-  const reviewText = () => state.data.rows
-    .map(r => `${r.status} | ${r.label} | ${r.detail}${r.reason ? ` (${r.reason})` : ''}${r.quote ? ` | “${r.quote}”` : ''}`).join('\n');
+  const reviewText = () => {
+    const rows = state.data.rows;
+
+    const escapeCell = value =>
+      String(value ?? '')
+        .replace(/\|/g, '\\|')
+        .replace(/\r?\n/g, ' ');
+
+    return [
+      '| Status | Decision | Finding | Reason | Evidence |',
+      '|---|---|---|---|---|',
+      ...rows.map(r =>
+        `| ${escapeCell(r.status)} | ${escapeCell(r.label)} | ${escapeCell(r.detail)} | ${escapeCell(r.reason || '—')} | ${escapeCell(r.quote || 'No supporting quote')} |`
+      )
+    ].join('\n');
+  };
   const sourceNote = () => state.data.source === 'sample' ? '\n\n_Sample: pre-computed AI output, not a live analysis._' : '';
   const fullText = () =>
     `# BriefReady analysis\n\n## Original request\n\n${state.data.request}\n\n## Review\n\n${reviewText()}\n\n## Brief\n\n${$('#briefEditor').value}\n\n## Questions\n\n${$('#questionsEditor').value}\n\n_Note: the quote check shows that the words exist in the request, not that each label is right._${sourceNote()}\n`;

@@ -36,7 +36,7 @@
         "decisionId": "design",
         "detail": "Simple, clean look",
         "quote": "simple and clean",
-        "status": "confirmed",
+        "status": "unclear",
         "reason": ""
       },
       {
@@ -57,7 +57,7 @@
         "decisionId": "budget",
         "detail": "Flexible budget",
         "quote": "Budget is flexible",
-        "status": "confirmed",
+        "status": "unclear",
         "reason": ""
       }
     ]
