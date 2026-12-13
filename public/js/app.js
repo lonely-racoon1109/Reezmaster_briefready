@@ -5,6 +5,7 @@
   const request = $('#request'), analyzeBtn = $('#analyzeBtn'), notice = $('#notice'), resultsArea = $('#resultsArea');
   const state = { data: null, tab: 'review', filter: 'All', selected: null, briefEdited: false, questionsEdited: false };
 
+  let loading = false;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const cls = s => s.toLowerCase().replace(/\s+/g, '-');
 
@@ -123,12 +124,25 @@
 
   // ---------- analysis ----------
   function setBusy(busy) {
-    analyzeBtn.innerHTML = busy ? '<span>Analyzing…</span><span class="spinner"></span>' : '<span>Analyze request</span><span aria-hidden="true">→</span>';
-    document.querySelectorAll('[data-sample]').forEach(b => { b.disabled = busy; });
-    if (busy) analyzeBtn.disabled = true; else updateInput();
+    loading = busy;
+
+    analyzeBtn.innerHTML = busy
+      ? '<span>Analyzing…</span><span class="spinner"></span>'
+      : '<span>Analyze request</span><span aria-hidden="true">→</span>';
+
+    document.querySelectorAll('[data-sample]').forEach(b => {
+      b.disabled = busy;
+    });
+
+    if (busy) {
+      analyzeBtn.disabled = true;
+    } else {
+      updateInput();
+    }
   }
 
   async function analyze(sampleId = null) {
+    if (loading) return;
     if (!sampleId && (request.value.trim().length < MIN || request.value.length > MAX)) return;
     if ((state.briefEdited || state.questionsEdited) && !confirm('This analysis will replace your edited brief or questions. Continue?')) return;
     setBusy(true);
