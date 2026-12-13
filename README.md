@@ -114,7 +114,7 @@ Run the development or start command defined in `package.json`.
 
 ## Screenshots
 
-**![demo]\(<u>demo.png</u>)**
+![demo](demo.png)
 
 ## Current Implementation
 
